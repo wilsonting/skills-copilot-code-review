@@ -1,4 +1,14 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const announcementBanner = document.querySelector(".announcement-banner");
+  if (announcementBanner) {
+    const expiresAt = Date.parse(announcementBanner.dataset.expiresAt);
+    if (Number.isFinite(expiresAt)) {
+      announcementBanner.hidden = Date.now() >= expiresAt;
+    } else {
+      console.error("Invalid announcement expiration date.");
+    }
+  }
+
   // DOM elements
   const activitiesList = document.getElementById("activities-list");
   const messageDiv = document.getElementById("message");
